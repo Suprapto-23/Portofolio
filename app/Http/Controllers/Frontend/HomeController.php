@@ -13,10 +13,10 @@ class HomeController extends Controller
         // Section "Project Saya" di beranda menampilkan 3 proyek published
         // paling baru, langsung dari data yang dikelola admin.
         // Skill & Experience masih menyusul di iterasi berikutnya.
-        $projects = Project::where('is_published', true)
-            ->latest()
-            ->take(3)
-            ->get();
+        $projects = Project::where('is_active', true)
+    ->orderBy('created_at', 'desc')
+    ->take(3)
+    ->get();
 
         return view('frontend.home.index', compact('projects'));
     }
